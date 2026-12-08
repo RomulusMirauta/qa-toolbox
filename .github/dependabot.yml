@@ -4,6 +4,12 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+  - package-ecosystem: pip
+    directory: /performance/locust
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /performance/artillery
+    schedule: { interval: monthly }
   - package-ecosystem: npm
     directory: /ai/promptfoo
     schedule: { interval: monthly }
