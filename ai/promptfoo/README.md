@@ -32,7 +32,7 @@ across hundreds of outputs.
 ## How to run
 
 ```bash
-cd promptfoo
+cd ai/promptfoo
 npm install
 
 # Dry run: no key, no network. Proves prompt rendering + every deterministic assertion.
@@ -48,7 +48,7 @@ npx promptfoo view                  # browse results locally
 Another provider: `npx promptfoo eval -c promptfooconfig.yaml --providers openai:gpt-4.1-mini` (needs
 `OPENAI_API_KEY`), or a local model through `ollama:chat:<model>`.
 
-CI: [`.github/workflows/promptfoo.yml`](../.github/workflows/promptfoo.yml) always runs the dry run + check; the live
+CI: [`.github/workflows/promptfoo.yml`](../../.github/workflows/promptfoo.yml) always runs the dry run + check; the live
 eval runs only when the repository secret `ANTHROPIC_API_KEY` is set (it is never echoed or written to disk).
 
 ## How the dry run works

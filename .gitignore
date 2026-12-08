@@ -3,16 +3,16 @@ node_modules/
 .tools/
 
 # run outputs (curated, small copies live in <module>/samples/)
-k6/out/
-zap/out/
-docker/out/
-docker/*.log
-promptfoo/out/
-test-agents/playwright-report/
-test-agents/test-results/
-dependency-scanning/out/
-cypress-component/out/
-cypress-component/cypress/downloads/
+performance/k6/out/
+security/zap/out/
+security/dependency-scanning/out/
+functional/docker/out/
+functional/docker/*.log
+functional/cypress-component/out/
+functional/cypress-component/cypress/downloads/
+ai/promptfoo/out/
+ai/test-agents/playwright-report/
+ai/test-agents/test-results/
 
 # secrets: never commit keys
 .env
@@ -20,7 +20,7 @@ cypress-component/cypress/downloads/
 *.key
 
 # Not published; promptfoo is pinned to an exact version in package.json
-promptfoo/package-lock.json
+ai/promptfoo/package-lock.json
 
 # Local notes and shortcuts, never published
 .donotpush/

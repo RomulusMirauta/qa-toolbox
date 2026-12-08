@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runs the OWASP ZAP *baseline* scan (passive only: spider + passive rules, no attacks) in Docker.
 //
-//   node zap/run.mjs                         # default target, reports in zap/out/
-//   node zap/run.mjs https://preview.example.app
+//   node security/zap/run.mjs                         # default target, reports in security/zap/out/
+//   node security/zap/run.mjs https://preview.example.app
 //
 // Exit code follows zap-baseline.py: 0 = clean, 1 = at least one FAIL, 2 = only WARNs, 3 = error.
 // Use -I semantics (WARNs do not fail) by setting ZAP_WARN_OK=1.

@@ -5,17 +5,17 @@ updates:
     directory: /
     schedule: { interval: monthly }
   - package-ecosystem: npm
-    directory: /promptfoo
+    directory: /ai/promptfoo
     schedule: { interval: monthly }
   - package-ecosystem: npm
-    directory: /test-agents
+    directory: /ai/test-agents
     schedule: { interval: monthly }
   - package-ecosystem: npm
-    directory: /dependency-scanning
+    directory: /security/dependency-scanning
     schedule: { interval: monthly }
   - package-ecosystem: npm
-    directory: /cypress-component
+    directory: /functional/cypress-component
     schedule: { interval: monthly }
   - package-ecosystem: docker-compose
-    directory: /docker
+    directory: /functional/docker
     schedule: { interval: monthly }

@@ -32,7 +32,7 @@ asserting whatever the page shows *now* can turn a real regression into a passin
 ## How to run
 
 ```bash
-cd test-agents
+cd ai/test-agents
 npm ci
 npx playwright install chromium
 npx playwright test              # seed test (+ generated tests once they exist)
@@ -52,7 +52,7 @@ claude                                    # picks up .claude/agents/*.md and .mc
 Note: the generated `.mcp.json` launches the server through `cmd /c npx …` because it was generated on Windows;
 re-run `npm run init-agents` on macOS/Linux.
 
-CI: [`.github/workflows/test-agents.yml`](../.github/workflows/test-agents.yml) runs no LLM. It checks the tool
+CI: [`.github/workflows/test-agents.yml`](../../.github/workflows/test-agents.yml) runs no LLM. It checks the tool
 layer (`probe-mcp.mjs`) and runs the committed tests, so generated tests keep passing after review.
 
 ## The staged healer exercise

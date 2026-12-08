@@ -27,19 +27,19 @@ treating a public site like a load-test target. It is a gate, not a capacity tes
 
 ```bash
 # install: winget install GrafanaLabs.k6   |   brew install k6   |   https://grafana.com/docs/k6/latest/set-up/install-k6/
-k6 run k6/smoke.js                                    # from the repo root
-BASE_URL=https://my-preview.vercel.app k6 run k6/smoke.js
+k6 run performance/k6/smoke.js  # from the repo root
+BASE_URL=https://my-preview.vercel.app k6 run performance/k6/smoke.js
 ```
 
-Outputs, written by `handleSummary()` into `k6/out/` (`OUT_DIR` changes it):
+Outputs, written by `handleSummary()` into `performance/k6/out/` (`OUT_DIR` changes it):
 
 - `summary.json` — the full k6 summary (machine-readable, e.g. for trend charts)
 - `summary.html` — a small self-contained page with every metric and threshold verdict
 
-For k6's richer built-in dashboard, add `K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=k6/out/dashboard.html`.
+For k6's richer built-in dashboard, add `K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=performance/k6/out/dashboard.html`.
 
-CI: [`.github/workflows/k6.yml`](../.github/workflows/k6.yml) runs on changes to `k6/**` (and on demand with any
-`base_url`), and uploads `k6/out/` as an artifact.
+CI: [`.github/workflows/k6.yml`](../../.github/workflows/k6.yml) runs on changes to `performance/k6/**` (and on demand with any
+`base_url`), and uploads `performance/k6/out/` as an artifact.
 
 ## Sample output
 
