@@ -1,0 +1,6 @@
+PASS  ensure: page p95 < 800 ms, all p95 < 1000 ms, error rate < 1 %, check failures < 1 %, no failed VUs
+requests: 140  codes: 200=140  vusers: 5 created, 0 failed
+all requests (whole response): median 54.1 ms  p95 94.6 ms  max 229 ms
+pages (whole response):        median 57.4 ms  p95 156 ms  max 229 ms
+all requests (first byte):     median 44.3 ms  p95 64.7 ms  max 163 ms
+http errors: 0  check failures: 0

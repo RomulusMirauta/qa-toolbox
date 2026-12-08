@@ -1,0 +1,53 @@
+# Artillery smoke-performance test for a static site (the Artillery twin of performance/k6/smoke.js).
+#
+# Polite by design: at most 5 virtual users for under a minute, with think time between requests,
+# read-only GET requests to the public pages listed in the sitemap. Nothing is posted, no auth.
+#
+#   npm test                                   # = node run.mjs: default target, reports in out/
+#   BASE_URL=https://preview.example.app npm test
+#
+# Artillery starts virtual users at an arrival rate; it has no "hold 5 users" mode. So 5 users arrive over
+# the first 10 s and each one walks the four URLs 7 times (about 40 s): a ramp-up, a plateau of 5, and a
+# natural ramp-down, like the k6 stages. maxVusers is the hard cap.
+config:
+  target: https://romulus-mirauta.vercel.app # run.mjs passes --target from BASE_URL
+  phases:
+    - name: smoke
+      duration: 10
+      arrivalCount: 5
+      maxVusers: 5
+  http:
+    timeout: 10
+    defaults:
+      headers:
+        # Identify the test honestly in the target's logs.
+        user-agent: 'qa-toolbox-artillery-smoke/1.0 (+https://github.com/RomulusMirauta)'
+  processor: ./checks.cjs
+  plugins:
+    ensure: {} # bundled with Artillery; loaded only when listed here (config.ensure alone is ignored)
+  # The run fails (exit code 1) if any threshold or condition is broken. Same budget as the k6 module.
+  ensure:
+    thresholds:
+      - qa.page.response_time.p95: 800 # HTML pages, whole body, from a CDN
+      - qa.response_time.p95: 1000 # every request (checks.cjs: whole response, like k6)
+    conditions:
+      - expression: qa.http_errors / http.requests < 0.01 # non-2xx/3xx responses
+        strict: true
+      - expression: vusers.failed == 0 # network errors and timeouts end a virtual user
+        strict: true
+      - expression: qa.check_failures / http.requests < 0.01 # status 200, content type, non-empty body
+        strict: true
+
+scenarios:
+  - name: visitor
+    flow:
+      - loop:
+          - get: { url: /, afterResponse: check }
+          - function: thinkTime
+          - get: { url: /cv/, afterResponse: check }
+          - function: thinkTime
+          - get: { url: /robots.txt, afterResponse: check }
+          - function: thinkTime
+          - get: { url: /sitemap.xml, afterResponse: check }
+          - function: thinkTime
+        count: 7

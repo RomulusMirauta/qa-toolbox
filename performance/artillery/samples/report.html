@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Artillery smoke summary</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;color:#1b1f24;background:#fff}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #d0d7de;padding:4px 8px;text-align:left;vertical-align:top}
+.ok{color:#1a7f37}.bad{color:#cf222e;font-weight:600}code{font-size:13px}pre{background:#f6f8fa;padding:8px}</style></head><body>
+<h1>Artillery smoke summary &mdash; <span class="ok">all ensure checks passed</span></h1>
+<p>Target: <code>https://romulus-mirauta.vercel.app</code> &middot; generated 2026-12-08T16:48:47.164Z</p>
+<pre>PASS  ensure: page p95 &lt; 800 ms, all p95 &lt; 1000 ms, error rate &lt; 1 %, check failures &lt; 1 %, no failed VUs
+requests: 140  codes: 200=140  vusers: 5 created, 0 failed
+all requests (whole response): median 54.1 ms  p95 94.6 ms  max 229 ms
+pages (whole response):        median 57.4 ms  p95 156 ms  max 229 ms
+all requests (first byte):     median 44.3 ms  p95 64.7 ms  max 163 ms
+http errors: 0  check failures: 0</pre>
+<table><thead><tr><th>metric</th><th>type</th><th>values</th></tr></thead><tbody>
+<tr><td><code>http.response_time</code></td><td>histogram (ms)</td><td>min=39 &middot; median=44.3 &middot; mean=47.8 &middot; p95=64.7 &middot; p99=89.1 &middot; max=163</td></tr>
+<tr><td><code>qa.response_time</code></td><td>histogram (ms)</td><td>min=39 &middot; median=54.1 &middot; mean=58.3 &middot; p95=94.6 &middot; p99=159.2 &middot; max=229</td></tr>
+<tr><td><code>qa.page.response_time</code></td><td>histogram (ms)</td><td>min=51 &middot; median=57.4 &middot; mean=67.1 &middot; p95=156 &middot; p99=159.2 &middot; max=229</td></tr>
+<tr><td><code>vusers.created_by_name.visitor</code></td><td>counter</td><td>5</td></tr>
+<tr><td><code>vusers.created</code></td><td>counter</td><td>5</td></tr>
+<tr><td><code>http.requests</code></td><td>counter</td><td>140</td></tr>
+<tr><td><code>http.codes.200</code></td><td>counter</td><td>140</td></tr>
+<tr><td><code>http.responses</code></td><td>counter</td><td>140</td></tr>
+<tr><td><code>http.downloaded_bytes</code></td><td>counter</td><td>1461</td></tr>
+<tr><td><code>plugins.metrics-by-endpoint./.codes.200</code></td><td>counter</td><td>35</td></tr>
+<tr><td><code>qa.http_errors</code></td><td>counter</td><td>0</td></tr>
+<tr><td><code>qa.check_failures</code></td><td>counter</td><td>0</td></tr>
+<tr><td><code>plugins.metrics-by-endpoint./cv/.codes.200</code></td><td>counter</td><td>35</td></tr>
+<tr><td><code>plugins.metrics-by-endpoint./robots.txt.codes.200</code></td><td>counter</td><td>35</td></tr>
+<tr><td><code>plugins.metrics-by-endpoint./sitemap.xml.codes.200</code></td><td>counter</td><td>35</td></tr>
+<tr><td><code>vusers.failed</code></td><td>counter</td><td>0</td></tr>
+<tr><td><code>vusers.completed</code></td><td>counter</td><td>5</td></tr>
+</tbody></table></body></html>
