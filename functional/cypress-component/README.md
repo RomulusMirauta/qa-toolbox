@@ -2,7 +2,7 @@
 
 **Status: verified** — in CI (Ubuntu, Node 24) and locally on 2026-11-21: 10/10 component tests pass (Cypress 16.3, headless Electron; Node 26,
 Windows 11). A deliberately broken build (the title no longer trimmed) fails the gate with exactly one red test and a
-screenshot. CI: [`cypress-component.yml`](../.github/workflows/cypress-component.yml), first run on the push of this module.
+screenshot. CI: [`cypress-component.yml`](../../.github/workflows/cypress-component.yml), first run on the push of this module.
 
 ## What
 
@@ -54,8 +54,8 @@ Notes for local runs:
 - If Cypress reports `bad option: --smoke-test`, the shell has `ELECTRON_RUN_AS_NODE=1` set (some editor terminals do);
   unset it for the run (`env -u ELECTRON_RUN_AS_NODE npm run test:component` in Git Bash).
 
-CI: [`.github/workflows/cypress-component.yml`](../.github/workflows/cypress-component.yml), on changes to
-`cypress-component/**` or the workflow, and on demand. Ubuntu, Node 24, `npm ci`, then [`run.mjs`](run.mjs) runs the
+CI: [`.github/workflows/cypress-component.yml`](../../.github/workflows/cypress-component.yml), on changes to
+`functional/cypress-component/**` or the workflow, and on demand. Ubuntu, Node 24, `npm ci`, then [`run.mjs`](run.mjs) runs the
 specs headless with the Cypress Module API and writes the pass/fail table to the job summary. Screenshots and
 videos are uploaded as the `cypress-component-failures` artifact only when the job fails; the summary is always
 uploaded. Read-only token (`contents: read`), no secrets.

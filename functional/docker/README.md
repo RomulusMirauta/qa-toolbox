@@ -14,7 +14,7 @@ except Docker.
 1. `fetch` (`alpine/git:v2.54.1`) — a shallow, **read-only** clone of the suite into a throw-away volume. Nothing is
    ever committed or pushed from it.
 2. `tests` — waits for the clone, runs `npm ci` and `npx playwright test` against the deployment in `BASE_URL`, and
-   copies `playwright-report/` and `test-results/` back to `docker/out/`. The exit code is the suite's.
+   copies `playwright-report/` and `test-results/` back to `functional/docker/out/`. The exit code is the suite's.
 
 ## Why
 
@@ -27,21 +27,21 @@ Cloning the suite at a ref (`SUITE_REF`) also makes any past run reproducible.
 From the repo root, with Docker running:
 
 ```bash
-docker compose -f docker/compose.yaml run --rm tests                                   # the whole suite
-TEST_ARGS='--grep "@smoke|@critical"' docker compose -f docker/compose.yaml run --rm tests   # fast tier
-BASE_URL=https://my-preview.vercel.app docker compose -f docker/compose.yaml run --rm tests  # another deployment
-SUITE_REF=v1.2.0 docker compose -f docker/compose.yaml run --rm tests                  # a tag/branch of the suite
+docker compose -f functional/docker/compose.yaml run --rm tests                                         # the whole suite
+TEST_ARGS='--grep "@smoke|@critical"' docker compose -f functional/docker/compose.yaml run --rm tests   # fast tier
+BASE_URL=https://my-preview.vercel.app docker compose -f functional/docker/compose.yaml run --rm tests  # another deployment
+SUITE_REF=v1.2.0 docker compose -f functional/docker/compose.yaml run --rm tests                        # a tag/branch of the suite
 ```
 
 PowerShell: set variables first, e.g. `$env:TEST_ARGS = '--grep @smoke'`. Defaults: `WORKERS=2` (polite to the
 target), `SUITE_REF=main`, `BASE_URL` = the production app. Open the report with
-`npx playwright show-report docker/out/playwright-report`.
+`npx playwright show-report functional/docker/out/playwright-report`.
 
 Keep the image tag equal to the suite's `@playwright/test` version: the browsers are baked into the image, and a
 mismatch fails at launch with "Executable doesn't exist".
 
-CI: [`.github/workflows/docker.yml`](../.github/workflows/docker.yml) runs the fast tier (`@smoke|@critical`) on
-changes to `docker/**`, and any arguments on demand; it uploads `docker/out/` as an artifact.
+CI: [`.github/workflows/docker.yml`](../../.github/workflows/docker.yml) runs the fast tier (`@smoke|@critical`) on
+changes to `functional/docker/**`, and any arguments on demand; it uploads `functional/docker/out/` as an artifact.
 
 ## Sample output
 

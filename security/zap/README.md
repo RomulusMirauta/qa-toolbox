@@ -31,16 +31,16 @@ and the rules file documents which findings were triaged and why.
 Needs Docker (Docker Desktop on Windows/macOS) and Node 18+:
 
 ```bash
-node zap/run.mjs                                  # production app, reports in zap/out/
-node zap/run.mjs https://my-preview.vercel.app    # any deployment
-ZAP_WARN_OK=1 node zap/run.mjs                    # WARNs reported, only FAILs break (what CI does)
+node security/zap/run.mjs                                # production app, reports in security/zap/out/
+node security/zap/run.mjs https://my-preview.vercel.app  # any deployment
+ZAP_WARN_OK=1 node security/zap/run.mjs                  # WARNs reported, only FAILs break (what CI does)
 ```
 
 Exit codes follow `zap-baseline.py`: `0` clean, `1` at least one FAIL, `2` WARNs only, `3` error.
-Reports: `zap/out/report.html`, `report.md`, `report.json`.
+Reports: `security/zap/out/report.html`, `report.md`, `report.json`.
 
-CI: [`.github/workflows/zap.yml`](../.github/workflows/zap.yml) runs the same script (same image, same rules) on
-changes to `zap/**` and on demand; it uploads the reports. Running the identical script locally and in CI keeps the
+CI: [`.github/workflows/zap.yml`](../../.github/workflows/zap.yml) runs the same script (same image, same rules) on
+changes to `security/zap/**` and on demand; it uploads the reports. Running the identical script locally and in CI keeps the
 two from disagreeing.
 
 ## Sample output

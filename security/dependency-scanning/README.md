@@ -17,8 +17,8 @@ committed `package-lock.json`. Three scanners read it on every change and once a
 | **Snyk Open Source** | the dependency tree against Snyk's vulnerability database (often earlier or richer than the advisory database) | high or critical (`--severity-threshold=high`) | job summary + SARIF (category `snyk-open-source`) |
 | **Snyk Code** | the source code (Snyk's own SAST engine) | nothing: informational, `continue-on-error` | job summary + SARIF (category `snyk-code`) |
 
-**Dependabot** covers the rest: [`.github/dependabot.yml`](../.github/dependabot.yml) opens one monthly pull request
-per ecosystem (npm in this folder, `promptfoo/`, `test-agents/` and `cypress-component/`; the pinned GitHub Actions; the Docker Compose
+**Dependabot** covers the rest: [`.github/dependabot.yml`](../../.github/dependabot.yml) opens one monthly pull request
+per ecosystem (npm in this folder, `ai/promptfoo/`, `ai/test-agents/` and `functional/cypress-component/`; the pinned GitHub Actions; the Docker Compose
 image), and each of those pull requests runs this workflow again. Dependabot alerts (security advisories for the
 dependency graph) are a repository setting, independent of the version-update file.
 
@@ -35,7 +35,7 @@ to make a scanner light up. The gate proves that it **stays** clean as the code 
 ## How to run
 
 ```bash
-cd dependency-scanning
+cd security/dependency-scanning
 npm ci
 npm test                 # node:test, 3 tests
 npm run audit:summary    # readable table of every severity (also writes out/npm-audit.json)
@@ -43,19 +43,19 @@ npm run audit            # the gate: npm audit --audit-level=high
 
 # Semgrep, from the repo root, with the same pinned image as CI (Docker Desktop):
 docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.186.0 semgrep scan \
-  --config p/javascript --config p/typescript --config p/secrets --metrics=off --error dependency-scanning
-# (or: pipx install semgrep && semgrep scan --config p/javascript ... dependency-scanning)
+  --config p/javascript --config p/typescript --config p/secrets --metrics=off --error security/dependency-scanning
+# (or: pipx install semgrep && semgrep scan --config p/javascript ... security/dependency-scanning)
 
 # Snyk (needs a free Snyk account): npm install -g snyk && snyk auth
-snyk test --file=dependency-scanning/package-lock.json --severity-threshold=high
-snyk code test dependency-scanning
+snyk test --file=security/dependency-scanning/package-lock.json --severity-threshold=high
+snyk code test security/dependency-scanning
 ```
 
 On Windows, run the `docker run` line from PowerShell with `${PWD}` instead of `$PWD`, or from Git Bash with
 `MSYS_NO_PATHCONV=1` in front.
 
-CI: [`.github/workflows/dependency-scanning.yml`](../.github/workflows/dependency-scanning.yml), on changes to
-`dependency-scanning/**`, on demand, and every Monday. Three parallel jobs:
+CI: [`.github/workflows/dependency-scanning.yml`](../../.github/workflows/dependency-scanning.yml), on changes to
+`security/dependency-scanning/**`, on demand, and every Monday. Three parallel jobs:
 
 - `npm-audit` — `npm ci`, the tests, the summary ([`audit-summary.mjs`](audit-summary.mjs)), then the gate.
 - `semgrep` — the pinned `semgrep/semgrep` image with public registry rulesets: **no Semgrep account or token**,

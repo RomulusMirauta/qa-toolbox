@@ -2,9 +2,9 @@ name: ZAP baseline (passive)
 
 on:
   push:
-    paths: ['zap/**', '.github/workflows/zap.yml']
+    paths: ['security/zap/**', '.github/workflows/zap.yml']
   pull_request:
-    paths: ['zap/**', '.github/workflows/zap.yml']
+    paths: ['security/zap/**', '.github/workflows/zap.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -33,15 +33,15 @@ jobs:
         env:
           ZAP_WARN_OK: '1'
         run: |
-          mkdir -p zap/out && chmod a+rwx zap/out   # the container runs as user "zap"
-          node zap/run.mjs "${{ inputs.target || 'https://romulus-mirauta.vercel.app' }}"
+          mkdir -p security/zap/out && chmod a+rwx security/zap/out   # the container runs as user "zap"
+          node security/zap/run.mjs "${{ inputs.target || 'https://romulus-mirauta.vercel.app' }}"
       - name: Upload the reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zap-baseline-report
           path: |
-            zap/out/report.html
-            zap/out/report.md
-            zap/out/report.json
+            security/zap/out/report.html
+            security/zap/out/report.md
+            security/zap/out/report.json
           retention-days: 14

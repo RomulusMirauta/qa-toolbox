@@ -3,18 +3,18 @@
 // Polite by design: at most 5 virtual users for at most 1 minute, with think time between requests,
 // read-only GET requests to the public pages listed in the sitemap. Nothing is posted, no auth.
 //
-//   k6 run k6/smoke.js                                  # against the default target
-//   BASE_URL=https://preview.example.app k6 run k6/smoke.js
+//   k6 run performance/k6/smoke.js                      # against the default target
+//   BASE_URL=https://preview.example.app k6 run performance/k6/smoke.js
 //
 // Output: the console summary, plus samples-style JSON + HTML summaries written by handleSummary()
-// into $OUT_DIR (default: k6/out/).
+// into $OUT_DIR (default: performance/k6/out/).
 
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
 import { Rate } from 'k6/metrics';
 
 const BASE_URL = (__ENV.BASE_URL || 'https://romulus-mirauta.vercel.app').replace(/\/+$/, '');
-const OUT_DIR = (__ENV.OUT_DIR || 'k6/out').replace(/\/+$/, '');
+const OUT_DIR = (__ENV.OUT_DIR || 'performance/k6/out').replace(/\/+$/, '');
 
 // Pages a visitor actually opens, plus the two files crawlers read.
 const PAGES = [

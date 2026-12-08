@@ -1,7 +1,7 @@
 # Runs the public Playwright suite (github.com/RomulusMirauta/personal-web-page-tests) in the
 # official Playwright Docker image. One command, from the repo root:
 #
-#   docker compose -f docker/compose.yaml run --rm tests
+#   docker compose -f functional/docker/compose.yaml run --rm tests
 #
 # Knobs (environment variables, all optional):
 #   SUITE_REF   branch/tag/commit of the suite to clone          (default: main)
@@ -9,7 +9,7 @@
 #   TEST_ARGS   extra Playwright arguments, e.g. "--grep @smoke" (default: the whole suite)
 #   WORKERS     parallel workers, kept low to be polite          (default: 2)
 #
-# The suite is cloned read-only into a throw-away volume; only the reports come back to docker/out/.
+# The suite is cloned read-only into a throw-away volume; only the reports come back to functional/docker/out/.
 name: qa-toolbox-playwright
 
 services:
