@@ -1,0 +1,2 @@
+# Exact pin; Dependabot (pip) proposes updates. Install into a local venv: see README.md.
+locust==2.48.0
