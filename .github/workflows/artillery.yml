@@ -1,0 +1,51 @@
+name: Artillery smoke performance
+
+on:
+  push:
+    paths: ['performance/artillery/**', '.github/workflows/artillery.yml']
+  pull_request:
+    paths: ['performance/artillery/**', '.github/workflows/artillery.yml']
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Deployment to test
+        default: https://romulus-mirauta.vercel.app
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artillery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: performance/artillery
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: performance/artillery/package-lock.json
+      # No install scripts: they would only download a Chromium for Artillery's Playwright engine, unused here.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the smoke test (5 users max, under 1 minute; ensure thresholds set the exit code)
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://romulus-mirauta.vercel.app' }}
+        run: |
+          status=0
+          node run.mjs || status=$?
+          { echo '## Artillery smoke'; echo '```text'; cat out/summary.txt 2>/dev/null || echo 'no summary'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: artillery-report
+          path: performance/artillery/out/
+          retention-days: 14
