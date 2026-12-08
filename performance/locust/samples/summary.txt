@@ -1,0 +1,5 @@
+PASS  page_p95_ms < 800  (measured 140.73)
+PASS  all_p95_ms < 1000  (measured 77.53)
+PASS  error_rate < 0.01  (measured 0.0)
+PASS  check_failure_rate < 0.01  (measured 0.0)
+requests: 138 (2.73/s)  p95: 77.53 ms  page p95: 140.73 ms  page median: 56.70 ms  error rate: 0.00 %
