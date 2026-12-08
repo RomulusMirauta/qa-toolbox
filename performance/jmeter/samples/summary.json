@@ -1,0 +1,42 @@
+{
+  "generated": "2026-12-08T16:58:27.011Z",
+  "requests": 140,
+  "httpErrors": 0,
+  "checkFailures": 0,
+  "thresholds": [
+    {
+      "name": "page_p95_ms",
+      "value": 184,
+      "limit": 800,
+      "ok": true
+    },
+    {
+      "name": "all_p95_ms",
+      "value": 148,
+      "limit": 1000,
+      "ok": true
+    },
+    {
+      "name": "error_rate",
+      "value": 0,
+      "limit": 0.01,
+      "ok": true
+    },
+    {
+      "name": "check_failure_rate",
+      "value": 0,
+      "limit": 0.01,
+      "ok": true
+    }
+  ],
+  "pageMs": {
+    "median": 66,
+    "p95": 184,
+    "max": 332
+  },
+  "allMs": {
+    "median": 59,
+    "p95": 148,
+    "max": 332
+  }
+}

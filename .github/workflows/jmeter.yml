@@ -1,0 +1,56 @@
+name: JMeter smoke performance
+
+on:
+  push:
+    paths: ['performance/jmeter/**', '.github/workflows/jmeter.yml']
+  pull_request:
+    paths: ['performance/jmeter/**', '.github/workflows/jmeter.yml']
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Deployment to test
+        default: https://romulus-mirauta.vercel.app
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jmeter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: performance/jmeter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Cache the pinned JMeter release (run.mjs checks its SHA-512 when it downloads it)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: performance/jmeter/.tools/
+          key: jmeter-${{ hashFiles('performance/jmeter/run.mjs') }}
+      - name: Run the smoke test (5 threads max, under 1 minute; check.mjs enforces the thresholds)
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://romulus-mirauta.vercel.app' }}
+        run: |
+          status=0
+          node run.mjs || status=$?
+          { echo '## JMeter smoke'; echo '```text'; cat out/summary.txt 2>/dev/null || echo 'no summary'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Upload the reports (results CSV, HTML dashboard, summary)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jmeter-report
+          path: performance/jmeter/out/
+          retention-days: 14
