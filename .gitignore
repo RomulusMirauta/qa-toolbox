@@ -1,9 +1,14 @@
 # dependencies and local tools
 node_modules/
 .tools/
+.venv/
+__pycache__/
 
 # run outputs (curated, small copies live in <module>/samples/)
 performance/k6/out/
+performance/locust/out/
+performance/artillery/out/
+performance/jmeter/out/
 security/zap/out/
 security/dependency-scanning/out/
 functional/docker/out/
