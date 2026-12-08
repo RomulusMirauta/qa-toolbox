@@ -1,7 +1,8 @@
 # Locust — smoke performance test in Python
 
-**Status: partial** — run locally (Locust 2.48.0, Python 3.12, Windows 11) against the production app; sample
-output below and in [`samples/`](samples/). Not run in CI yet.
+**Status: verified** — locally (Locust 2.48.0, Python 3.12, Windows 11) and in CI (Ubuntu, Python 3.12) against the
+production app, all thresholds passed (CI: page p95 54 ms, all p95 54 ms, 0 errors;
+[run](https://github.com/RomulusMirauta/qa-toolbox/actions/runs/48113165901)). Sample output below and in [`samples/`](samples/).
 
 ## What
 

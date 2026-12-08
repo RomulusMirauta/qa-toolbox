@@ -1,7 +1,8 @@
 # JMeter — smoke performance test as a .jmx test plan
 
-**Status: partial** — run locally (Apache JMeter 5.6.3, Java 17, Windows 11) against the production app; sample
-output below and in [`samples/`](samples/). Not run in CI yet.
+**Status: verified** — locally (Apache JMeter 5.6.3, Java 17, Windows 11) and in CI (Ubuntu, Temurin 17) against
+the production app, all thresholds passed (CI: page p95 67 ms, all p95 60 ms, 0 errors;
+[run](https://github.com/RomulusMirauta/qa-toolbox/actions/runs/48113165781)). Sample output below and in [`samples/`](samples/).
 
 ## What
 

@@ -1,7 +1,8 @@
 # Artillery — smoke performance test in YAML
 
-**Status: partial** — run locally (Artillery 2.0.34, Node 26, Windows 11) against the production app; sample output
-below and in [`samples/`](samples/). Not run in CI yet.
+**Status: verified** — locally (Artillery 2.0.34, Node 26, Windows 11) and in CI (Ubuntu, Node 24) against the
+production app, all five ensure checks passed (CI: page p95 63 ms, all p95 63 ms, 0 errors;
+[run](https://github.com/RomulusMirauta/qa-toolbox/actions/runs/48113165748)). Sample output below and in [`samples/`](samples/).
 
 ## What
 
