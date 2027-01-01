@@ -15,7 +15,7 @@ name: qa-toolbox-playwright
 services:
   fetch:
     # Shallow, read-only clone of the public suite. Nothing is ever pushed from here.
-    image: alpine/git:v2.54.1
+    image: alpine/git:v2.56.1
     entrypoint: ["/bin/sh", "-c"]
     command:
       - >
